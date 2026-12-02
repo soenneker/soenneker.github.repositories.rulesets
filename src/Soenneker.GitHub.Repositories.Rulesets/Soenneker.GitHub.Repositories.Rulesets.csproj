@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.GitHub.Client.Http" Version="11.0.1585" />
+        <PackageReference Include="Soenneker.GitHub.Client.Http" Version="11.0.1586" />
     </ItemGroup>
 
     <ItemGroup>
@@ -55,7 +55,7 @@
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-        <PackageReference Include="Soenneker.Extensions.HttpResponseMessage" Version="11.0.2697" />
+        <PackageReference Include="Soenneker.Extensions.HttpResponseMessage" Version="11.0.2698" />
         <PackageReference Include="Soenneker.Extensions.Object" Version="11.0.4466" />
     </ItemGroup>
 </Project>
