@@ -45,7 +45,7 @@ public sealed class GitHubRepositoriesRulesetsUtil : IGitHubRepositoriesRulesets
         _logger.LogInformation("Getting rulesets for repo ({owner}/{repo}) ...", owner, name);
 
         HttpClient client = await _gitHubHttpClient.Get(cancellationToken).NoSync();
-        var rulesets = new List<RepositoryRuleset>();
+        List<RepositoryRuleset>? rulesets = null;
         var page = 1;
         const int perPage = 100;
 
@@ -61,7 +61,8 @@ public sealed class GitHubRepositoriesRulesetsUtil : IGitHubRepositoriesRulesets
             if (pageOfRulesets == null || pageOfRulesets.Count == 0)
                 break;
 
-            rulesets.AddRange(pageOfRulesets);
+            if (rulesets == null) rulesets = pageOfRulesets;
+            else rulesets.AddRange(pageOfRulesets);
 
             if (pageOfRulesets.Count < perPage)
                 break;
@@ -69,7 +70,7 @@ public sealed class GitHubRepositoriesRulesetsUtil : IGitHubRepositoriesRulesets
             page++;
         }
 
-        return rulesets;
+        return rulesets ?? [];
     }
 
     public async ValueTask DeleteAll(string owner, string name, CancellationToken cancellationToken = default)
