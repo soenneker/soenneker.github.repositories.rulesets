@@ -56,6 +56,6 @@
     <ItemGroup>
         <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
         <PackageReference Include="Soenneker.Extensions.HttpResponseMessage" Version="11.0.2766" />
-        <PackageReference Include="Soenneker.Extensions.Object" Version="11.0.4514" />
+        <PackageReference Include="Soenneker.Extensions.Object" Version="11.0.4515" />
     </ItemGroup>
 </Project>
